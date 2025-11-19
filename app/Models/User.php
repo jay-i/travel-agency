@@ -45,4 +45,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+     static public function getSingle($id)
+    {
+        return User::find($id);
+    }
+
+    static public function getUser()
+    {
+        return User::select('users.*', 'roles.name as role_name')
+        ->join('roles', 'roles.id', '=', 'users.role_id')
+        ->orderBy('users.id', 'desc')->get();
+    }
 }
