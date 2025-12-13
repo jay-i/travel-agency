@@ -185,6 +185,13 @@ class PermissionRoleSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'id' => 25,
+                'role_id' => 1,
+                'permission_id' => 25,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }

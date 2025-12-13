@@ -95,13 +95,13 @@
               </form>
             </div>
 
-            <div class="prixer px-3">
+            {{-- <div class="prixer px-3">
               <div class="devider-wraps position-relative">
                 <div class="devider-text text-muted-2 text-md">Sign In with More Methods</div>
               </div>
-            </div>
+            </div> --}}
 
-            <div class="social-login py-4 px-2">
+            {{-- <div class="social-login py-4 px-2">
               <ul class="row align-items-center justify-content-between g-3 p-0 m-0">
                 <li class="col"><a href="#" class="square--60 border br-dashed rounded-2 full-width"><i
                       class="fa-brands fa-facebook color--facebook fs-2"></i></a></li>
@@ -114,7 +114,7 @@
                 <li class="col"><a href="#" class="square--60 border br-dashed rounded-2"><i
                       class="fa-brands fa-twitter color--twitter fs-2"></i></a></li>
               </ul>
-            </div>
+            </div> --}}
           </div>
           <div class="modal-footer align-items-center justify-content-center">
             <p>Don't have an account yet?<a href="signup.html" class="text-primary fw-medium ms-1">Sign Up</a></p>

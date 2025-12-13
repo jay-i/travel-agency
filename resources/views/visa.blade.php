@@ -2,190 +2,217 @@
 @section("title", "Visa Application")
 
 @section("content")
+@php
+    $countries = [
+        'usa' => 'United States',
+        'uk' => 'United Kingdom',
+        'canada' => 'Canada',
+        'australia' => 'Australia',
+        'germany' => 'Germany',
+        'france' => 'France',
+        'italy' => 'Italy',
+        'spain' => 'Spain',
+        'china' => 'China',
+        'japan' => 'Japan',
+    ];
+
+    $passportCountries = [
+        'nigeria' => 'Nigeria',
+        'ghana' => 'Ghana',
+        'south-africa' => 'South Africa',
+        'kenya' => 'Kenya',
+        'egypt' => 'Egypt',
+    ];
+@endphp
+
 <!-- ============================ About Title ================================== -->
-		<section class="bg-cover position-relative" style="background:url(frontend/assets/img/bg.jpg)no-repeat;" data-overlay="5">
-			<div class="container">
-				<div class="row align-items-center justify-content-center">
-					<div class="col-xl-7 col-lg-9 col-md-12">
-
-						<div class="fpc-capstion text-center my-4">
-							<div class="fpc-captions">
-								<h1 class="xl-heading text-light">Travel Visa Assistance Program</h1>
-								<p class="text-light">
-                                   Kinqins visa team is made up of specialized and seasoned experts in visa processing. Our process includes profiling, helping you complete your visa application forms, 
-                                   vetting documents, getting appointment dates, and conducting pre-interview sessions where applicable.
-                                </p>
-							</div>
-						</div>
-
-					</div>
-				</div>
-			</div>
-			<div class="fpc-banner"></div>
-		</section>
-		<!-- ============================ About Title ================================== -->
-
-        <div class="tb-visa-container">
-            {{-- <header class="tb-visa-header">
-                <div class="tb-header-content">
-                    <h1 class="tb-visa-title">Travel Visa Assistance Program</h1>
-                    <p class="tb-visa-subtitle">Travelbeta visa team is made up of specialized and seasoned experts in visa processing. Our process includes profiling, helping you complete your visa application forms, vetting documents, getting appointment dates, and conducting pre-interview sessions where applicable.</p>
-                </div>
-            </header> --}}
-            
-            <div class="tb-content-section">
-                <div class="tb-info-section">
-                    <h2 class="tb-section-title">Why Kinqins?</h2>
-                    <p class="tb-info-text">Passengers details must be entered as it appears on the passport or ID.</p>
-                    
-                    <div class="tb-contact-info">
-                        <h3 class="tb-contact-title">Contact Our Visa Consultants</h3>
-                        <p class="tb-contact-subtitle">For all your Travel visa related questions</p>
-                        <div class="tb-contact-details">
-                            <div class="tb-contact-item">
-                                <span class="tb-contact-icon">✉</span> <span>visa@kinqins.com</span>
-                            </div>
-                            <div class="tb-contact-item">
-                                <span class="tb-contact-icon">📞</span> <span>08179704269</span>
-                            </div>
-                        </div>
+<section class="bg-cover position-relative" style="background:url(frontend/assets/img/bg.jpg)no-repeat;" data-overlay="5">
+    <div class="container">
+        <div class="row align-items-center justify-content-center">
+            <div class="col-xl-7 col-lg-9 col-md-12">
+                <div class="fpc-capstion text-center my-4">
+                    <div class="fpc-captions">
+                        <h1 class="xl-heading text-light">Travel Visa Assistance Program</h1>
+                        <p class="text-light">
+                            Kinqins visa team is made up of specialized and seasoned experts in visa processing. Our process includes profiling, helping you complete your visa application forms, 
+                            vetting documents, getting appointment dates, and conducting pre-interview sessions where applicable.
+                        </p>
                     </div>
-                    
-                    <p class="tb-disclaimer">We do not encourage immigration defaults and kindly note that issuance of visas is at the discretion of the embassy.</p>
-                </div>
-                
-                <div class="tb-form-section">
-                    <h2 class="tb-section-title">Get Visa Assistance Now</h2>
-                    <p class="tb-comfort-text">We're bringing you a new level of comfort.</p>
-                    
-                    <form id="tb-visaForm" class="tb-visa-form">
-                        <div class="tb-form-group">
-                            <label for="tb-firstName" class="tb-form-label">FIRST NAME *</label>
-                            <input type="text" id="tb-firstName" name="firstName" class="tb-form-input" required>
-                        </div>
-                        
-                        <div class="tb-form-group">
-                            <label for="tb-lastName" class="tb-form-label">LAST NAME *</label>
-                            <input type="text" id="tb-lastName" name="lastName" class="tb-form-input" required>
-                        </div>
-                        
-                        <div class="tb-form-row">
-                            <div class="tb-form-group">
-                                <label for="tb-email" class="tb-form-label">EMAIL *</label>
-                                <input type="email" id="tb-email" name="email" class="tb-form-input" required>
-                            </div>
-                            
-                            <div class="tb-form-group">
-                                <label for="tb-phone" class="tb-form-label">PHONE *</label>
-                                <input type="tel" id="tb-phone" name="phone" class="tb-form-input" required>
-                            </div>
-                        </div>
-                        
-                        <div class="tb-form-row">
-                            <div class="tb-form-group">
-                                <label for="tb-departureDate" class="tb-form-label">DEPARTURE DATE *</label>
-                                <input type="date" id="tb-departureDate" name="departureDate" class="tb-form-input" required>
-                            </div>
-                            
-                            <div class="tb-form-group">
-                                <label for="tb-returnDate" class="tb-form-label">RETURN DATE *</label>
-                                <input type="date" id="tb-returnDate" name="returnDate" class="tb-form-input" required>
-                            </div>
-                        </div>
-                        
-                        <div class="tb-form-row">
-                            <div class="tb-form-group">
-                                <label for="tb-destinationCountry" class="tb-form-label">DESTINATION COUNTRY *</label>
-                                <select id="tb-destinationCountry" name="destinationCountry" class="tb-form-select" required>
-                                    <option value="">Select Country</option>
-                                    <option value="usa">United States</option>
-                                    <option value="uk">United Kingdom</option>
-                                    <option value="canada">Canada</option>
-                                    <option value="australia">Australia</option>
-                                    <option value="germany">Germany</option>
-                                    <option value="france">France</option>
-                                    <option value="italy">Italy</option>
-                                    <option value="spain">Spain</option>
-                                    <option value="china">China</option>
-                                    <option value="japan">Japan</option>
-                                </select>
-                            </div>
-                            
-                            <div class="tb-form-group">
-                                <label for="tb-passportCountry" class="tb-form-label">PASSPORT COUNTRY *</label>
-                                <select id="tb-passportCountry" name="passportCountry" class="tb-form-select" required>
-                                    <option value="">Select Country</option>
-                                    <option value="nigeria">Nigeria</option>
-                                    <option value="ghana">Ghana</option>
-                                    <option value="south-africa">South Africa</option>
-                                    <option value="kenya">Kenya</option>
-                                    <option value="egypt">Egypt</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div class="tb-form-group">
-                            <label for="tb-passportNumber" class="tb-form-label">PASSPORT NUMBER *</label>
-                            <input type="text" id="tb-passportNumber" name="passportNumber" class="tb-form-input" required>
-                        </div>
-                        
-                        <div class="tb-form-group">
-                            <label class="tb-form-label">UPLOAD PASSPORT *</label>
-                            <div class="tb-file-upload">
-                                <button type="button" class="tb-file-upload-btn">Choose File</button>
-                                <input type="file" id="tb-passportUpload" name="passportUpload" class="tb-file-input" required>
-                            </div>
-                            <small class="tb-file-hint">Accepted formats: PDF, JPG, PNG (Max size: 5MB)</small>
-                        </div>
-                        
-                        <div class="tb-form-group">
-                            <label for="tb-message" class="tb-form-label">MESSAGE</label>
-                            <textarea id="tb-message" name="message" rows="4" class="tb-form-textarea" placeholder="Any additional information..."></textarea>
-                        </div>
-                        
-                        <div class="tb-checkbox-group">
-                            <input type="checkbox" id="tb-terms" name="terms" class="tb-checkbox-input" required>
-                            <label for="tb-terms" class="tb-checkbox-label">By proceeding, I acknowledge that I have read and agreed to Travelbeta's Flight booking terms & conditions</label>
-                        </div>
-                        
-                        <button type="submit" class="tb-submit-btn">Submit Application</button>
-                    </form>
                 </div>
             </div>
         </div>
+    </div>
+    <div class="fpc-banner"></div>
+</section>
+<!-- ============================ About Title ================================== -->
+
+<div class="tb-visa-container">
+    @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+    
+    <div class="tb-content-section">
+        <div class="tb-info-section">
+            <h2 class="tb-section-title">Why Kinqins?</h2>
+            <p class="tb-info-text">Passengers details must be entered as it appears on the passport or ID.</p>
+            
+            <div class="tb-contact-info">
+                <h3 class="tb-contact-title">Contact Our Visa Consultants</h3>
+                <p class="tb-contact-subtitle">For all your Travel visa related questions</p>
+                <div class="tb-contact-details">
+                    <div class="tb-contact-item">
+                        <span class="tb-contact-icon">✉</span> <span>info@kinqins.com</span>
+                    </div>
+                    <div class="tb-contact-item">
+                        <span class="tb-contact-icon">📞</span> <span>+234 915 5556 401</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="tb-disclaimer">We do not encourage immigration defaults and kindly note that issuance of visas is at the discretion of the embassy.</p>
+        </div>
+        
+        <div class="tb-form-section">
+            <h2 class="tb-section-title">Get Visa Assistance Now</h2>
+            <p class="tb-comfort-text">We're bringing you a new level of comfort.</p>
+            
+            <form method="POST" action="{{ route('visa.store') }}" id="tb-visaForm" class="tb-visa-form" enctype="multipart/form-data">
+                @csrf
+                
+                <div class="tb-form-group">
+                    <label for="tb-firstName" class="tb-form-label">FIRST NAME *</label>
+                    <input type="text" id="tb-firstName" name="first_name" class="tb-form-input" value="{{ old('first_name') }}" required>
+                </div>
+                
+                <div class="tb-form-group">
+                    <label for="tb-lastName" class="tb-form-label">LAST NAME *</label>
+                    <input type="text" id="tb-lastName" name="last_name" class="tb-form-input" value="{{ old('last_name') }}" required>
+                </div>
+                
+                <div class="tb-form-row">
+                    <div class="tb-form-group">
+                        <label for="tb-email" class="tb-form-label">EMAIL *</label>
+                        <input type="email" id="tb-email" name="email" class="tb-form-input" value="{{ old('email') }}" required>
+                    </div>
+                    
+                    <div class="tb-form-group">
+                        <label for="tb-phone" class="tb-form-label">PHONE *</label>
+                        <input type="tel" id="tb-phone" name="phone" class="tb-form-input" value="{{ old('phone') }}" required>
+                    </div>
+                </div>
+                
+                <div class="tb-form-row">
+                    <div class="tb-form-group">
+                        <label for="tb-departureDate" class="tb-form-label">DEPARTURE DATE *</label>
+                        <input type="date" id="tb-departureDate" name="departure_date" class="tb-form-input" value="{{ old('departure_date') }}" required>
+                    </div>
+                    
+                    <div class="tb-form-group">
+                        <label for="tb-returnDate" class="tb-form-label">RETURN DATE *</label>
+                        <input type="date" id="tb-returnDate" name="return_date" class="tb-form-input" value="{{ old('return_date') }}" required>
+                    </div>
+                </div>
+                
+                <div class="tb-form-row">
+                    <div class="tb-form-group">
+                        <label for="tb-destinationCountry" class="tb-form-label">DESTINATION COUNTRY *</label>
+                        <select id="tb-destinationCountry" name="destination_country" class="tb-form-select" required>
+                            <option value="">Select Country</option>
+                            @foreach($countries as $key => $country)
+                                <option value="{{ $key }}" {{ old('destination_country') == $key ? 'selected' : '' }}>{{ $country }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    
+                    <div class="tb-form-group">
+                        <label for="tb-passportCountry" class="tb-form-label">PASSPORT COUNTRY *</label>
+                        <select id="tb-passportCountry" name="passport_country" class="tb-form-select" required>
+                            <option value="">Select Country</option>
+                            @foreach($passportCountries as $key => $country)
+                                <option value="{{ $key }}" {{ old('passport_country') == $key ? 'selected' : '' }}>{{ $country }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="tb-form-group">
+                    <label for="tb-passportNumber" class="tb-form-label">PASSPORT NUMBER *</label>
+                    <input type="text" id="tb-passportNumber" name="passport_number" class="tb-form-input" value="{{ old('passport_number') }}" required>
+                </div>
+                
+                <div class="tb-form-group">
+                    <label class="tb-form-label">UPLOAD PASSPORT *</label>
+                    <div class="tb-file-upload">
+                        <button type="button" class="tb-file-upload-btn">Choose File</button>
+                        <input type="file" id="tb-passportUpload" name="passport_upload" class="tb-file-input" required accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                    <small class="tb-file-hint">Accepted formats: PDF, JPG, PNG (Max size: 5MB)</small>
+                </div>
+                
+                <div class="tb-form-group">
+                    <label for="tb-message" class="tb-form-label">MESSAGE</label>
+                    <textarea id="tb-message" name="message" rows="4" class="tb-form-textarea" placeholder="Any additional information...">{{ old('message') }}</textarea>
+                </div>
+                
+                <div class="tb-checkbox-group">
+                    <input type="checkbox" id="tb-terms" name="terms" class="tb-checkbox-input" required {{ old('terms') ? 'checked' : '' }}>
+                    <label for="tb-terms" class="tb-checkbox-label">By proceeding, I acknowledge that I have read and agreed to Kinqins' Flight booking terms & conditions</label>
+                </div>
+                
+                <button type="submit" class="tb-submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+</div>
 
 <style>
+    /* Your existing CSS styles */
     .tb-visa-container {
         max-width: 1200px;
         margin: 0 auto;
         padding: 20px;
     }
     
-    .tb-visa-header {
-        background: linear-gradient(135deg, #1a6fc4, #0d4d8b);
-        color: white;
-        padding: 30px 0;
-        border-radius: 8px 8px 0 0;
+    .alert {
+        padding: 15px;
         margin-bottom: 20px;
+        border-radius: 4px;
+        font-weight: 500;
     }
     
-    .tb-header-content {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
     }
     
-    .tb-visa-title {
-        font-size: 2.2rem;
-        margin-bottom: 15px;
-        font-weight: 700;
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
     }
     
-    .tb-visa-subtitle {
-        font-size: 1.1rem;
-        opacity: 0.9;
-        max-width: 800px;
-        line-height: 1.6;
+    .alert-danger ul {
+        margin: 0;
+        padding-left: 20px;
     }
     
     .tb-content-section {
@@ -407,14 +434,6 @@
             flex-direction: column;
             gap: 0;
         }
-        
-        .tb-visa-title {
-            font-size: 1.8rem;
-        }
-        
-        .tb-visa-subtitle {
-            font-size: 1rem;
-        }
     }
 </style>
 
@@ -423,12 +442,6 @@
         const visaForm = document.getElementById('tb-visaForm');
         
         if (visaForm) {
-            visaForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                alert('Your visa application has been submitted successfully! Our team will contact you shortly.');
-                // In a real application, you would submit the form data to the server here
-            });
-            
             // Set today's date as the minimum for date inputs
             const today = new Date().toISOString().split('T')[0];
             document.getElementById('tb-departureDate').min = today;
@@ -438,6 +451,14 @@
             document.getElementById('tb-passportUpload').addEventListener('change', function() {
                 const fileName = this.files[0] ? this.files[0].name : 'Choose File';
                 document.querySelector('.tb-file-upload-btn').textContent = fileName;
+            });
+            
+            // Validate return date is after departure date
+            const departureDateInput = document.getElementById('tb-departureDate');
+            const returnDateInput = document.getElementById('tb-returnDate');
+            
+            departureDateInput.addEventListener('change', function() {
+                returnDateInput.min = this.value;
             });
         }
     });

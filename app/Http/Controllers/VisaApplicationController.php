@@ -6,6 +6,7 @@ use App\Models\VisaApplication;
 use App\Http\Requests\VisaApplicationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 
 class VisaApplicationController extends Controller
 {
@@ -32,17 +33,22 @@ class VisaApplicationController extends Controller
             'egypt' => 'Egypt',
         ];
 
-        return view('visa.application', compact('countries', 'passportCountries'));
+        return view('visa', compact('countries', 'passportCountries'));
     }
 
     public function store(VisaApplicationRequest $request)
     {
         try {
+            // Debug: Log the incoming request
+            Log::info('Visa Application Request:', $request->all());
+            
             // Handle file upload
             if ($request->hasFile('passport_upload')) {
                 $file = $request->file('passport_upload');
                 $fileName = 'passport_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $filePath = $file->storeAs('passports', $fileName, 'public');
+                
+                Log::info('File uploaded:', ['path' => $filePath]);
             }
 
             // Create visa application
@@ -62,6 +68,8 @@ class VisaApplicationController extends Controller
                 'status' => 'pending',
             ]);
 
+            Log::info('Visa Application Created:', ['id' => $visaApplication->id, 'application_number' => $visaApplication->application_number]);
+
             // Send email notification (you can implement this later)
             // Mail::to($request->email)->send(new VisaApplicationSubmitted($visaApplication));
 
@@ -69,6 +77,12 @@ class VisaApplicationController extends Controller
                 ->with('success', 'Your visa application has been submitted successfully!');
 
         } catch (\Exception $e) {
+            Log::error('Visa Application Error:', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine()
+            ]);
+            
             return redirect()->back()
                 ->with('error', 'There was an error submitting your application. Please try again.')
                 ->withInput();
@@ -82,15 +96,15 @@ class VisaApplicationController extends Controller
         return view('visa.success', compact('application'));
     }
 
-    public function show($id)
-    {
-        $application = VisaApplication::findOrFail($id);
-        return view('visa.show', compact('application'));
-    }
-
     public function index()
     {
         $applications = VisaApplication::latest()->paginate(10);
-        return view('visa.index', compact('applications'));
+        return view('panel.visas.list', compact('applications'));
+    }
+
+     public function show($id)
+    {
+        $application = VisaApplication::findOrFail($id);
+        return view('panel.visas.show', compact('application'));
     }
 }

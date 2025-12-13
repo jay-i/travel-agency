@@ -31,7 +31,7 @@
                   <li class="mb-2"><a href="JavaScript:Void(0);">Flight Booking</a></li>
                   <li class="mb-2"><a href="JavaScript:Void(0);">Hotel Reservations</a></li>
                   <li class="mb-2"><a href="JavaScript:Void(0);">Tour Packages</a></li>
-                  <li class="mb-2"><a href="JavaScript:Void(0);">Visa Assistance</a></li>
+                  <li class="mb-2"><a href="{{ url('visa-application') }}">Visa Assistance</a></li>
                   <li class="mb-2"><a href="JavaScript:Void(0);">Travel Insurance</a></li>
                   <li class="mb-2"><a href="JavaScript:Void(0);">Corporate Travel</a></li>
                 </ul>
@@ -43,9 +43,9 @@
               <div class="footer-widget">
                 <h4 class="widget-title">Company</h4>
                 <ul class="footer-menu list-unstyled">
-                  <li class="mb-2"><a href="JavaScript:Void(0);">About Us</a></li>
+                  <li class="mb-2"><a href="{{ url('about') }}">About Us</a></li>
                   <li class="mb-2"><a href="JavaScript:Void(0);">Careers</a></li>
-                  <li class="mb-2"><a href="JavaScript:Void(0);">Contact Us</a></li>
+                  <li class="mb-2"><a href="{{ url('contact-us') }}">Contact Us</a></li>
                   <li class="mb-2"><a href="JavaScript:Void(0);">Testimonials</a></li>
                   <li class="mb-2"><a href="JavaScript:Void(0);">Blog</a></li>
                 </ul>

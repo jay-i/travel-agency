@@ -11,6 +11,7 @@
         $permissionBlog =  App\Models\PermissionRole::getPermission('Blog', Auth::user()->role_id);
         $permissionTeam =  App\Models\PermissionRole::getPermission('Team', Auth::user()->role_id);
         $permissionContact =  App\Models\PermissionRole::getPermission('Contact Us', Auth::user()->role_id);
+        $permissionVisaApplication =  App\Models\PermissionRole::getPermission('Visa Application', Auth::user()->role_id);
         $permissionSetting =  App\Models\PermissionRole::getPermission('Setting', Auth::user()->role_id);
       @endphp
 
@@ -98,6 +99,15 @@
         <a class="nav-link @if (Request::segment(2) != 'contact') collapsed @endif" href="{{ url('panel/contacts') }}">
           <i class="bi bi-card-list"></i>
           <span>Contact Us</span>
+        </a>
+      </li>
+      @endif
+      
+      @if (!empty($permissionVisaApplication))
+      <li class="nav-item">
+        <a class="nav-link @if (Request::segment(2) != 'visa application') collapsed @endif" href="{{ url('panel/visa-applications') }}">
+          <i class="bi bi-card-list"></i>
+          <span>Visa Applications</span>
         </a>
       </li>
       @endif

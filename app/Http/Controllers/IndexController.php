@@ -13,7 +13,7 @@ class IndexController extends Controller
     {
         $about = AboutUs::first();
         $destinations = Destination::where('status', '=', 1)->get();
-        $testimonies = Testimony::where('status', '=', 1)->get();
+        $testimonies = Testimony::where('status', '=', 1)->take(3)->get();
        
         return view("index", compact('about', 'destinations', 'testimonies'));
     }

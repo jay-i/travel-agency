@@ -12,8 +12,7 @@
 						<div class="fpc-capstion text-center my-4">
 							<div class="fpc-captions">
 								<h1 class="xl-heading text-light">Get-in Touch</h1>
-								<p class="text-light">Cicero famously orated against his political opponent Lucius Sergius Catilina.
-									Occasionally the first Oration against Catiline is taken for type specimens</p>
+								<p class="text-light">Your travel journey deserves personalized attention. Our dedicated team is ready to assist with flight bookings, itinerary changes, and travel consultations to ensure your experience is seamless.</p>
 							</div>
 						</div>
 
@@ -95,7 +94,7 @@
 							</div>
 							<div class="crds-desc">
 								<h5>Drop a Mail</h5>
-								<p class="text-md lh-2 mb-0">contact@kta.com<br>info@kta.com</p>
+								<p class="text-md lh-2 mb-0">info@kinqins.com<br></p>
 							</div>
 						</div>
 

@@ -38,10 +38,10 @@
           <div class="nav-menus-wrapper" style="transition-property: none;">
             <ul class="nav-menu">
               <li><a href="{{ url('/') }}">Home<span class="submenu-indicator"></span></a></li>
-              <li><a href="{{ url('/about') }}">About Us</a></li>
-              <li><a href="{{ url('/destinations') }}">Destinations</a></li>
-              <li><a href="{{ url('/visa') }}">Visa</a></li>
-              <li><a href="{{ url('/contact-us') }}">Contact Us</a></li>
+              <li><a href="{{ url('about') }}">About Us</a></li>
+              {{-- <li><a href="{{ url('/destinations') }}">Destinations</a></li> --}}
+              <li><a href="{{ url('visa-application') }}">Visa</a></li>
+              <li><a href="{{ url('contact-us') }}">Contact Us</a></li>
             </ul>
 
             <ul class="nav-menu nav-menu-social align-to-right">

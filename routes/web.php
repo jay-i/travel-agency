@@ -12,6 +12,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\VisaApplicationController;
 use App\Http\Controllers\TestimonyController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\FlightBookingController;
 use Illuminate\Support\Facades\Artisan;
 
 
@@ -29,7 +30,7 @@ Route::get('/clear-cache', function () {
 Route::get('/', [IndexController::class,"index"]);
 Route::get('/about', [IndexController::class,"about"]);
 Route::get('/destinations', [IndexController::class,"ourDestinations"]);
-Route::get('/visa', [IndexController::class,"visas"]);
+// Route::get('/visa', [IndexController::class,"visas"]);
 Route::get('/contact-us', [IndexController::class,"contactUs"]);
 
 
@@ -45,8 +46,15 @@ Route::get("/single-destination/{slug}", [IndexController::class,"singleDestinat
 Route::get('/visa-application', [VisaApplicationController::class, 'create'])->name('visa.application');
 Route::post('/visa-application', [VisaApplicationController::class, 'store'])->name('visa.store');
 Route::get('/visa-application/success/{applicationNumber}', [VisaApplicationController::class, 'success'])->name('visa.success');
-Route::get('/visa-applications', [VisaApplicationController::class, 'index'])->name('visa.index');
-Route::get('/visa-applications/{id}', [VisaApplicationController::class, 'show'])->name('visa.show');
+
+
+// Existing routes
+Route::post('/search-flights', [FlightBookingController::class, 'searchFlights'])->name('search.flights');
+Route::get('/airports', [FlightBookingController::class, 'getAirports'])->name('airports.search');
+
+// New flight destinations route
+Route::post('/search-flight-destinations', [FlightBookingController::class, 'searchFlightDestinations'])->name('search.flight.destinations');
+
 
 Route::group(['middleware' => 'useradmin'], function() {
 
@@ -106,5 +114,10 @@ Route::group(['middleware' => 'useradmin'], function() {
      Route::get("panel/testimony/edit/{id}", [TestimonyController::class,"editTestimony"]);
      Route::post("panel/testimony/edit/{id}", [TestimonyController::class,"updateTestimony"]);
      Route::get("panel/testimony/delete/{id}", [TestimonyController::class,"deleteTestimony"]);
+
+     Route::get("panel/visa-applications", [VisaApplicationController::class, "index"]);
+     Route::get("panel/visas/visa-applications/{id}", [VisaApplicationController::class, "show"]);
+
+     
 });
 

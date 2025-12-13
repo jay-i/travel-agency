@@ -202,9 +202,17 @@ class PermissionSeeder extends Seeder
             ],
             [
                 'id' => 24,
+                'name' => 'Visa Application',
+                'slug' => 'Visa Application',
+                'groupby' => 7,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'id' => 25,
                 'name' => 'Setting',
                 'slug' => 'Setting',
-                'groupby' => 7,
+                'groupby' => 8,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
